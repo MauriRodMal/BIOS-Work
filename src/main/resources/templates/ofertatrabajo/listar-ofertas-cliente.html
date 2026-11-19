@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Listado de Ofertas de Trabajo', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="main-contenido">
+        <div class="header-listado">
+            <h2>Listado de Ofertas de Trabajo</h2>
+        </div>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <div class="header-listado">
+            <form th:action="@{/ofertatrabajo/buscar}" method="get" class="formulario">
+                <input type="number" name="codigo" placeholder="Buscar por código" min="1" required />
+                <div style="display: flex; justify-content: flex-start; align-items: center; gap: 10px;">
+                    <button type="submit" class="boton-primario" style="width: 120px; height: 40px;"> Buscar</button>
+                    <a th:href="@{/ofertatrabajo/listar}" class="boton-secundario" style="width: 120px; height: 40px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;"> Limpiar</a>
+                </div>
+            </form>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Título</th>
+                    <th>Área</th>
+                    <th>Fecha de publicación</th>
+                    <th>Estado</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="oferta : ${ofertatrabajo}">
+                    <td th:text="${oferta.codigo}"></td>
+                    <td th:text="${oferta.titulo}"></td>
+                    <td th:text="${oferta.area.nombre}"></td>
+                    <td th:text="${#temporals.format(oferta.fechaPublicacion, 'dd/MM/yyyy')}"></td>
+                    <td><span th:text="${oferta.activo ? 'Activa' : 'Inactiva'}" th:class="${oferta.activo ? 'estado-activo' : 'estado-inactivo'}"></span></td>
+                    <td>
+                        <a th:href="@{/ofertatrabajo/{id}(id=${oferta.codigo})}" class="button-primary">Ver</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p th:if="${#lists.isEmpty(ofertatrabajo)}" class="mensaje-error"> No hay ofertas registradas.</p>
+    </div>
+</th:block>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="fragmentos/maestra :: html('Listado de Postulantes', ~{::contenido})">
+
+<th:block th:fragment="contenido">
+    <div class="main-contenido">
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>    
+        <div class="busqueda-id">
+            <form th:action="@{/cliente/postulantes}" method="get">
+                <div class="campo">
+                    <label for="nombreUsu">Buscar por nombre de usuario:</label>
+                    <input type="text" id="nombreUsu" name="nombreUsu" th:value="${nombreUsu}" placeholder="Ej: Tamara">
+                </div>
+                <button type="submit" class="boton-primario">Buscar</button>
+                <a th:href="@{/cliente/postulantes}" class="boton-secundario">
+                Limpiar
+                </a>
+            </form>
+        </div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre de usuario</th>
+                    <th>Nombre completo</th>
+                    <th>Departamento</th>
+                    <th>Ofertas</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${#lists.isEmpty(postulantes)}">
+                    <td colspan="5">No hay postulantes registrados para tus ofertas.</td>
+                </tr>
+                <tr th:each="postulante : ${postulantes}">
+                    <td th:text="${postulante.nombreUsu}"></td>
+                    <td th:text="${postulante.nombreCompleto}"></td>
+                    <td th:text="${postulante.departamentoResidencia}"></td>
+                    <td>
+                        <span th:if="${#lists.isEmpty(postulaciones[postulante.nombreUsu])}">
+                            Sin ofertas
+                        </span>
+                        <ul th:unless="${#lists.isEmpty(postulaciones[postulante.nombreUsu])}">
+                            <li th:each="postulacion : ${postulaciones[postulante.nombreUsu]}" th:text="${postulacion.oferta.titulo}"></li>
+                        </ul>
+                    </td>
+                    <td>
+                        <a th:href="@{/postulante/detalle/{nombreUsu}(nombreUsu=${postulante.nombreUsu})}" class="button-primary">Ver Información</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <a th:href="@{/ofertatrabajo/listar}" class="boton-secundario">Volver</a>
+    </div>
+</th:block>
+</html>

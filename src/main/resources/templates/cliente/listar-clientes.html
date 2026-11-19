@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Listado de Clientes', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="main-contenido">
+        <div class="header-listado">
+            <h2>Listado de Clientes</h2>
+        </div>
+        <form th:action="@{/cliente/buscar}" method="get"
+              style="display: block; margin-bottom: 20px;">
+            <label for="criterio"><strong>Buscar por RUT:</strong></label>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; width: 100%;">
+                <input type="text" id="criterio" name="criterio"
+                       th:value="${criterio}"
+                       placeholder="-- Ingrese el RUT --"
+                       style="flex: 1 1 auto; min-width: 0; width: auto; margin: 0; box-sizing: border-box;">
+                <button type="submit" class="boton-primario"
+                        style="width: 100px; flex: 0 0 100px; height: 40px; margin: 0; white-space: nowrap;">
+                    Buscar
+                </button>
+                <a th:href="@{/cliente/listar}" class="boton-secundario"
+                   style="width: 100px; flex: 0 0 100px; height: 40px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap;">
+                    Limpiar
+                </a>
+                <a th:href="@{/cliente/agregar}" class="boton-primario"
+                   style="width: 145px; flex: 0 0 145px; height: 40px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap;">
+                    Agregar Cliente
+                </a>
+            </div>
+        </form>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre de usuario</th>
+                    <th>RUT</th>
+                    <th>Nombre</th>
+                    <th>URL Web</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="cliente : ${cliente}">
+                    <td th:text="${cliente.nombreUsu}"></td>
+                    <td th:text="${cliente.rut}"></td>
+                    <td th:text="${cliente.nombre}"></td>
+                    <td th:text="${cliente.urlWeb}"></td>
+                    <td style="min-width: 300px;">
+                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; white-space: nowrap;">
+                            <a th:href="@{'/cliente/detalle/' + ${cliente.rut}}"
+                               class="boton-primario"
+                               style="width: 90px; height: 40px; flex: 0 0 90px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap;">
+                                Ver
+                            </a>
+                            <a th:href="@{'/cliente/modificar/' + ${cliente.nombreUsu}}"
+                               class="boton-primario"
+                               style="width: 90px; height: 40px; flex: 0 0 90px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap;">
+                                Editar
+                            </a>
+                            <a th:href="@{/cliente/eliminar/{nombreUsu}(nombreUsu=${cliente.nombreUsu})}"
+                               class="boton-primario"
+                               style="width: 90px; height: 40px; flex: 0 0 90px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap;">
+                                Eliminar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p th:if="${#lists.isEmpty(cliente)}" class="mensaje-error">
+            No hay clientes registrados.
+        </p>
+    </div>
+</th:block>
+</html>

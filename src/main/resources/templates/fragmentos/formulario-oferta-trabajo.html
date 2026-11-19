@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<th:block th:fragment="formulario-ofertatrabajo(textoTitulo, textoBoton)">
+    <div class="main-contenido">
+        <h2 th:text="${textoTitulo}">Agregar Oferta de Trabajo</h2>
+        <form th:action="@{${accion}}" th:object="${ofertatrabajo}" method="post" class="formulario">
+            <input type="hidden" th:field="*{codigo}" th:if="${ofertatrabajo.codigo != null}">
+            <div th:if="${#fields.hasGlobalErrors()}" class="error">
+                <p th:each="err : ${#fields.globalErrors()}"
+                   th:text="${err}"></p>
+            </div>
+            <div class="campo">
+                <label for="titulo">Título:</label>
+                <input type="text" id="titulo" th:field="*{titulo}" maxlength="50"
+                       placeholder="Ej: Analista de sistemas" required>
+                <p th:if="${#fields.hasErrors('titulo')}"
+                   th:errors="*{titulo}" class="error"></p>
+            </div>
+            <div class="campo">
+                <label for="descDetallada">Descripción detallada:</label>
+                <textarea id="descDetallada" th:field="*{descDetallada}" minlength="50" maxlength="200"
+                          placeholder="Ej: Se busca desarrollador-web para trabajar en e-commerce" required></textarea>
+                <p th:if="${#fields.hasErrors('descDetallada')}"
+                   th:errors="*{descDetallada}" class="error"></p>
+            </div>
+            <div class="campo">
+                <label for="puestoVacante">Puestos vacantes:</label>
+                <input type="number" id="puestoVacante" th:field="*{puestoVacante}" min="1" required>
+                <p th:if="${#fields.hasErrors('puestoVacante')}"
+                   th:errors="*{puestoVacante}" class="error"></p>
+            </div>
+            <div class="campo">
+                <label for="fechaCierre">Fecha de cierre:</label>
+                <input type="date" id="fechaCierre" th:field="*{fechaCierre}" required>
+                <p th:if="${#fields.hasErrors('fechaCierre')}"
+                   th:errors="*{fechaCierre}" class="error"></p>
+            </div>
+            <div class="campo">
+                <label for="area">Área:</label>
+                    <select id="area" th:field="*{area.codigoArea}" required>
+                        <option value="">-- Elegir área --</option>
+                        <option th:each="a : ${areas}"
+                            th:value="${a.codigoArea}"
+                            th:text="${a.nombre}">
+                        </option>
+                    </select>
+                <p th:if="${#fields.hasErrors('area')}"
+                    th:errors="*{area}" class="error"></p>
+            </div>
+            <div class="campo">
+                <label for="activo">Estado de la oferta:</label>
+
+                <select id="activo" th:field="*{activo}" required>
+                    <option value="true">Activa</option>
+                    <option value="false">Inactiva</option>
+                </select>
+            </div>
+            <div class="botones-formulario">
+                <button type="submit" class="button-primary" th:text="${textoBoton}">Guardar</button>
+                <a th:href="@{/ofertatrabajo/listar}" class="boton-secundario">Volver</a>
+            </div>
+        </form>
+    </div>
+</th:block>
+</html>

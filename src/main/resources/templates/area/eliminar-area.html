@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Eliminar Área', ~{::contenido})}">
+
+<body>
+<th:block th:fragment="contenido">
+    <div class="main-contenido">
+        <h2>Eliminar Área</h2>
+        <p style="color: #212529; font-weight: bold;">
+            Confirme si desea eliminar la siguiente área:
+        </p>
+        <form th:action="@{/area/eliminar}" method="post">
+            <input type="hidden" th:value="${area.codigoArea}" name="codigoArea" />
+            <div class="campo">
+                <label for="codigoArea">Código:</label>
+                <input type="number" th:value="${area.codigoArea}" id="codigoArea" readonly />
+            </div>
+            <div class="campo">
+                <label for="nombre">Nombre:</label>
+                <input type="text" th:value="${area.nombre}" id="nombre" readonly />
+            </div>
+            <div class="botones-formulario">
+                <input type="submit" value="Eliminar" class="boton-primario" />
+                <a th:href="@{/area/listar}" class="boton-primario">Cancelar</a>
+            </div>
+        </form>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+    </div>
+</th:block>
+</body>
+</html>

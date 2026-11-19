@@ -1,0 +1,57 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="formulario-cliente(textoBoton)"
+     th:with="deshabilitarClave = ${deshabilitarClave} ?: false">
+    <form th:action="@{${accion}}" method="post" th:object="${cliente}">
+        <input type="hidden" th:if="${deshabilitarClave}" th:field="*{rol.rol}" />
+        <div class="campo">
+            <label for="nombreUsu">Nombre de usuario</label>
+            <input type="text" th:field="*{nombreUsu}" id="nombreUsu"
+                   th:readonly="${deshabilitarClave}" required />
+            <p th:errors="*{nombreUsu}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="claveUsu">Contraseña</label>
+            <input type="hidden" name="contrasenaFalsa"
+                   th:if="${deshabilitarClave}" th:value="${contrasenaFalsa}" />
+            <input type="hidden" name="claveUsu"
+                   th:if="${deshabilitarClave}" th:value="${contrasenaFalsa}" />
+            <input type="password"
+                   th:name="${deshabilitarClave ? 'nuevaClaveUsu' : 'claveUsu'}"
+                   id="claveUsu"
+                   th:required="${!deshabilitarClave}"
+                   th:placeholder="${deshabilitarClave ? 'Dejar vacío si no desea cambiar la contraseña' : 'Ingresar contraseña'}" />
+            <p th:errors="*{claveUsu}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="repclaveUsu">Repetir contraseña</label>
+            <input type="password" th:field="*{repclaveUsu}" id="repclaveUsu"
+                   th:required="${!deshabilitarClave}"
+                   th:placeholder="${deshabilitarClave ? 'Dejar vacío si no desea cambiar la contraseña' : 'Repetir contraseña'}" />
+            <p th:errors="*{repclaveUsu}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="rut">RUT</label>
+            <input type="text" th:field="*{rut}" id="rut" required />
+            <p th:errors="*{rut}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="nombre">Nombre del cliente</label>
+            <input type="text" th:field="*{nombre}" id="nombre" required />
+            <p th:errors="*{nombre}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="urlWeb">Página web</label>
+            <input type="url" th:field="*{urlWeb}" id="urlWeb"
+                   placeholder="https://www.ejemplo.com" />
+            <p th:errors="*{urlWeb}" class="error"></p>
+        </div>
+        <div class="botones-formulario">
+            <input type="submit" th:value="${textoBoton}" class="boton-primario" />
+            <a th:href="@{/cliente/listar}" class="boton-secundario">Volver al listado</a>
+        </div>
+    </form>
+    <script>
+        document.getElementById('nombreUsu').focus();
+        document.getElementById('nombreUsu').select();
+    </script>
+</div>

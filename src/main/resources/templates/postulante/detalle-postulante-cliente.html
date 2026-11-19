@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Detalle de Postulante', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="main-contenido detalle-postulante">
+        <h2>Detalle del Postulante</h2>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <div th:if="${postulante}" class="detalle-postulante-card">
+            <div class="detalle-postulante-foto">
+                <img th:if="${postulante.nombreFoto != null and !postulante.nombreFoto.isEmpty()}"
+                     th:src="@{/postulante/subidos/{archivo}(archivo=${postulante.nombreFoto})}"
+                     alt="Fotografía del postulante">
+                <div th:unless="${postulante.nombreFoto != null and !postulante.nombreFoto.isEmpty()}"
+                     class="detalle-sin-foto">
+                    Sin fotografía disponible
+                </div>
+            </div>
+            <div class="detalle-postulante-info">
+                <h3>Información personal</h3>
+                <p>
+                    <strong>Usuario:</strong>
+                    <span th:text="${postulante.nombreUsu}"></span>
+                </p>
+                <p>
+                    <strong>Nombre completo:</strong>
+                    <span th:text="${postulante.nombreCompleto}"></span>
+                </p>
+                <p>
+                    <strong>Fecha de nacimiento:</strong>
+                    <span th:text="${postulante.fechaNacimiento}"></span>
+                </p>
+                <p>
+                    <strong>Departamento:</strong>
+                    <span th:text="${postulante.departamentoResidencia}"></span>
+                </p>
+            </div>
+        </div>
+        <div th:if="${postulante}" class="detalle-documentos">
+            <h3>Documentación del Postulante</h3>
+            <div th:if="${postulante.nombreCv != null and !postulante.nombreCv.isEmpty()}">
+                <p>El postulante tiene un currículum adjunto.</p>
+                <a th:href="@{/postulante/subidos/{archivo}(archivo=${postulante.nombreCv})}"
+                   class="button-primary"
+                   download>
+                    Descargar Currículum Vitae
+                </a>
+            </div>
+            <p th:unless="${postulante.nombreCv != null and !postulante.nombreCv.isEmpty()}">
+                El postulante no ha adjuntado un currículum.
+            </p>
+        </div>
+        <div class="detail-actions">
+            <a th:href="@{/cliente/postulantes}"
+                class="boton-secundario">
+                Volver al listado
+            </a>
+        </div>
+    </div>
+</th:block>
+</html>

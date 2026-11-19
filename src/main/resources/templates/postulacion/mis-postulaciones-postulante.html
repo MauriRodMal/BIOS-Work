@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Mis Postulaciones', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+<div class="main-contenido">
+    <h2>Mis Postulaciones</h2>
+    <div th:if="${mensaje}" class="mensaje">
+        <p th:text="${mensaje}"></p>
+    </div>
+    <div th:if="${postulaciones != null and !postulaciones.isEmpty()}">
+        <table>
+            <thead>
+                <tr>
+                    <th>Oferta</th>
+                    <th>Empresa</th>
+                    <th>Área</th>
+                    <th>Fecha Postulación</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="postulacion : ${postulaciones}">
+                    <td th:text="${postulacion.oferta.titulo}"></td>
+                    <td th:text="${postulacion.oferta.cliente.nombre}"></td>
+                    <td th:text="${postulacion.oferta.area.nombre}"></td>
+                    <td th:text="${#temporals.format(postulacion.fechaPostulacion, 'dd/MM/yyyy')}"></td>
+                    <td>
+                        <div style="display: flex; justify-content: center; align-items: center; gap: 8px;">
+                            <a th:href="@{/postulaciones/mispostulaciones/detalle/{codigo}(codigo=${postulacion.oferta.codigo})}"
+                               class="button-primary"
+                               style="width: 90px; height: 38px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">
+                                Ver
+                            </a>
+                            <form th:action="@{/postulaciones/eliminar/{id}(id=${postulacion.id})}"
+                                  method="post"
+                                  style="margin: 0;"
+                                  onsubmit="return confirm('¿Estás seguro de que deseas eliminar esta postulación?');">
+                                <button type="submit"
+                                        class="boton-primario"
+                                        style="width: 90px; height: 38px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;">
+                                    Eliminar
+                                </button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+    <div th:if="${postulaciones == null or postulaciones.isEmpty()}" class="mensaje-error">
+        <p>No tienes postulaciones registradas.</p>
+    </div>
+    <div class="detail-actions">
+        <a th:href="@{/postulaciones/listar-ofertas}" class="boton-secundario">Volver al inicio</a>
+    </div>
+</div>
+</th:block>
+</html>

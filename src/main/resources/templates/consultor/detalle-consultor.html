@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Detalle de Consultor', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="main-contenido">
+        <h2>Detalle del Consultor</h2>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <div class="form-container">
+            <div th:if="${consultor != null}">
+                <p>
+                    <strong>Nombre de usuario:</strong>
+                    <span th:text="${consultor.nombreUsu}">nombre</span>
+                </p>
+                <p>
+                    <strong>Rol:</strong>
+                    <span th:text="${consultor.rol.rol}">Rol</span>
+                </p>
+            </div>
+            <div th:if="${consultor == null}">
+                <p class="mensaje-error">No se encontró el consultor.</p>
+            </div>
+        </div>
+        <div class="detail-actions">
+            <a th:href="@{/consultor/listar}" class="boton-secundario">
+                Volver al listado
+            </a>
+            <th:block th:if="${consultor != null}">
+                <a th:href="@{/consultor/modificar/{nombreUsu}(nombreUsu=${consultor.nombreUsu})}"
+                   class="boton-secundario">Editar</a>
+                <a th:href="@{/consultor/eliminar/{nombreUsu}(nombreUsu=${consultor.nombreUsu})}"
+                   class="boton-secundario">Eliminar</a>
+            </th:block>
+        </div>
+    </div>
+</th:block>
+</html>

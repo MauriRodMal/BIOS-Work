@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Bios Work - Mi Cuenta', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="form-container">
+        <h1>Mi Cuenta</h1>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <th:block th:if="${postulante}">
+            <div th:replace="~{fragmentos/formulario-postulante :: formulario-postulante(textoBoton='Modificar')}"
+                 th:with="accion='/postulante/informacion-postulante',
+                          deshabilitarClave=${deshabilitarClave},
+                          foco=${foco},
+                          contrasenaFalsa=${contrasenaFalsa}">
+            </div>
+        </th:block>
+        <dialog id="dialogoEliminar" class="form-container">
+            <p>¿Confirmás que deseas eliminar tu cuenta?</p>
+            <form th:action="@{/postulante/eliminar}" method="post">
+                <div class="botones-formulario">
+                    <button type="button" id="botonCancelarEliminar"
+                            class="boton-secundario">
+                        Cancelar
+                    </button>
+                    <input type="submit" value="Eliminar" class="boton-primario" />
+                </div>
+            </form>
+        </dialog>
+        <script>
+            const enlaceEliminar = document.getElementById('enlaceEliminar');
+            const botonCancelarEliminar = document.getElementById('botonCancelarEliminar');
+            const dialogoEliminar = document.getElementById('dialogoEliminar');
+
+            if (enlaceEliminar && dialogoEliminar) {
+                enlaceEliminar.addEventListener('click', function () {
+                dialogoEliminar.showModal();
+                });
+            }
+
+            if (botonCancelarEliminar && dialogoEliminar) {
+                botonCancelarEliminar.addEventListener('click', function () {
+                dialogoEliminar.close();
+                });
+            }
+        </script>
+    </div>
+</th:block>
+</html>

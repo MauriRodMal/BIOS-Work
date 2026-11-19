@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Bios Work - Registrarse', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="texto-centro">
+        <h1>Registrarse</h1>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <div th:replace="~{fragmentos/formulario-postulante :: formulario-postulante(textoBoton='Registrarse', accion='/postulante/registrarpostulante')}"></div>
+    </div>
+</th:block>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Listado de Consultores', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="main-contenido">
+        <div class="header-listado">
+            <h2>Listado de Consultores</h2>
+        </div>
+        <form th:action="@{/consultor/listar}" method="get"
+              style="display: block; margin-bottom: 20px;">
+            <label for="criterio"><strong>Buscar por nombre de usuario:</strong></label>
+            <div style="display: flex; align-items: center; gap: 10px; flex-wrap: nowrap; width: 100%;">
+                <input type="text"
+                       id="criterio"
+                       name="criterio"
+                       placeholder="Ingrese el nombre de usuario"
+                       th:value="${criterio}"
+                       style="flex: 1 1 auto; min-width: 0; width: auto; margin: 0; box-sizing: border-box;">
+                <button type="submit" class="boton-primario"
+                        style="width: 100px; flex: 0 0 100px; height: 40px; margin: 0; white-space: nowrap;">
+                    Buscar
+                </button>
+                <a th:href="@{/consultor/listar}" class="boton-secundario"
+                   style="width: 100px; flex: 0 0 100px; height: 40px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap;">
+                    Limpiar
+                </a>
+                <a th:href="@{/consultor/agregar}" class="boton-primario"
+                   style="width: 145px; flex: 0 0 145px; height: 40px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap;">
+                    Agregar consultor
+                </a>
+            </div>
+        </form>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Nombre de usuario</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="consultor : ${consultores}">
+                    <td th:text="${consultor.nombreUsu}"></td>
+                    <td style="min-width: 300px;">
+                        <div style="display: flex; align-items: center; gap: 6px; flex-wrap: nowrap;">
+                            <a th:href="@{/consultor/{nombreUsu}(nombreUsu=${consultor.nombreUsu})}"
+                               class="boton-primario"
+                               style="width: 90px; height: 40px; flex: 0 0 90px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap;">
+                                Ver
+                            </a>
+                            <a th:href="@{/consultor/modificar/{nombreUsu}(nombreUsu=${consultor.nombreUsu})}"
+                               class="boton-primario"
+                               style="width: 90px; height: 40px; flex: 0 0 90px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap;">
+                                Editar
+                            </a>
+                            <a th:href="@{/consultor/eliminar/{nombreUsu}(nombreUsu=${consultor.nombreUsu})}"
+                               class="boton-primario"
+                               style="width: 90px; height: 40px; flex: 0 0 90px; display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; white-space: nowrap;">
+                                Eliminar
+                            </a>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p th:if="${#lists.isEmpty(consultores)}" class="mensaje-error">
+            No hay consultores registrados.
+        </p>
+    </div>
+</th:block>
+</html>

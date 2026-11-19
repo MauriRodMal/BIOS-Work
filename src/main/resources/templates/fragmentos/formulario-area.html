@@ -1,0 +1,23 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="formulario-area(textoBoton)"
+     th:with="deshabilitarClave = ${deshabilitarClave} ?: false">
+    <form th:action="@{${accion}}" method="post" th:object="${area}">
+        <input type="hidden" th:if="${deshabilitarClave}" th:field="*{codigoArea}" />
+        <div class="campo">
+            <label for="codigoArea">Código</label>
+            <input type="number" th:field="*{codigoArea}" th:disabled="${deshabilitarClave}" id="codigoArea" />
+            <p th:errors="*{codigoArea}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input type="text" th:field="*{nombre}" id="nombre" />
+            <p th:errors="*{nombre}" class="error"></p>
+        </div>
+        <div class="botones-formulario">
+            <input type="submit" th:value="${textoBoton}" class="boton-primario" />
+            <a th:href="@{/area/listar}" class="boton-secundario">Volver al listado</a>
+        </div>
+    </form>
+    <script>
+        document.getElementById('codigoArea').focus();
+    </script>
+</div>

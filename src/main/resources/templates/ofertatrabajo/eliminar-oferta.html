@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Eliminar Oferta de Trabajo', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="formulario-contenedor">
+        <h2>Eliminar Oferta de Trabajo</h2>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <p>Confirme si desea eliminar la siguiente oferta:</p>
+        <form th:action="@{/ofertatrabajo/eliminar}" method="post" onsubmit="return confirm('¿Está seguro de que desea eliminar esta oferta de trabajo?');">
+            <input type="hidden" th:value="${ofertatrabajo.codigo}" name="codigo" />
+            <div class="campo">
+                <label for="codigo">Código:</label>
+                <input type="number" th:value="${ofertatrabajo.codigo}" id="codigo" readonly />
+            </div>
+            <div class="campo">
+                <label for="descripcion">Descripción:</label>
+                <input type="text" th:value="${ofertatrabajo.descDetallada}" id="descripcion" readonly />
+            </div>
+            <div class="campo">
+                <label for="fechaPublicacion">Fecha de publicación:</label>
+                <input type="text" th:value="${#temporals.format(ofertatrabajo.fechaPublicacion, 'dd/MM/yyyy')}" id="fechaPublicacion" readonly />
+            </div>
+            <div class="botones-formulario">
+                <input type="submit" value="Eliminar" class="boton-primario" />
+                <a th:href="@{/ofertatrabajo/listar}" class="boton-secundario"> Cancelar</a>
+            </div>
+        </form>
+    </div>
+</th:block>
+</html>

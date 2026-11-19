@@ -1,0 +1,19 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="mensajes">
+
+    <p th:if="${mensaje}"
+       th:text="${mensaje}"
+       th:class="${#strings.containsIgnoreCase(mensaje, '¡ERROR!')} ? 'error' : 'mensaje'">
+    </p>
+
+    <p th:if="${mensajeModificar}"
+       th:text="${mensajeModificar}"
+       th:class="${#strings.containsIgnoreCase(mensajeModificar, '¡ERROR!')} ? 'error' : 'mensaje'">
+    </p>
+
+    <p th:if="${error}"
+       th:text="${error}"
+       class="error">
+    </p>
+
+</div>

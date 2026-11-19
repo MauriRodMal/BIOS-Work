@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Modificar Cliente', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="formulario-contenedor">
+        <h2>Modificar Cliente</h2>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <div th:replace="~{fragmentos/formulario-cliente :: formulario-cliente('Guardar cambios')}"></div>
+    </div>
+</th:block>
+</html>

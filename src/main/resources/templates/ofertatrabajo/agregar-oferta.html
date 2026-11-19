@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Agregar Oferta de Trabajo', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="formulario-contenedor">
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <div th:replace="~{fragmentos/formulario-oferta-trabajo :: formulario-ofertatrabajo('Agregar Oferta de Trabajo', 'Guardar')}"></div>
+    </div>
+</th:block>
+</html>

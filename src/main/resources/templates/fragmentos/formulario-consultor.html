@@ -1,0 +1,41 @@
+<div xmlns:th="http://www.thymeleaf.org" th:fragment="formulario-consultor(textoBoton)"
+     th:with="deshabilitarClave = ${deshabilitarClave} ?: false">
+    <form th:action="@{${accion}}" method="post" th:object="${consultor}">
+        <input type="hidden" th:if="${deshabilitarClave}" th:field="*{nombreUsu}" />
+        <div class="campo">
+            <label for="nombreUsu">Nombre usuario</label>
+            <input type="text" th:field="*{nombreUsu}" th:disabled="${deshabilitarClave}"
+                   id="nombreUsu" required />
+            <p th:errors="*{nombreUsu}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="claveUsu">Contraseña</label>
+            <input type="hidden" name="contrasenaFalsa"
+                   th:if="${deshabilitarClave}" th:value="${contrasenaFalsa}" />
+            <input type="hidden" name="claveUsu"
+                   th:if="${deshabilitarClave}" th:value="${contrasenaFalsa}" />
+            <input type="password"
+                   th:name="${deshabilitarClave ? 'nuevaClaveUsu' : 'claveUsu'}"
+                   id="claveUsu"
+                   th:required="${!deshabilitarClave}"
+                   th:placeholder="${deshabilitarClave ? 'Dejar vacío si no desea cambiar la contraseña' : 'Ingrese una contraseña'}"
+                   autocomplete="new-password" />
+            <p th:errors="*{claveUsu}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="repclaveUsu">Repetir contraseña</label>
+            <input type="password" th:field="*{repclaveUsu}" id="repclaveUsu"
+                   th:required="${!deshabilitarClave}"
+                   th:placeholder="${deshabilitarClave ? 'Dejar vacío si no desea cambiar la contraseña' : 'Repita la contraseña'}"
+                   autocomplete="new-password" />
+            <p th:errors="*{repclaveUsu}" class="error"></p>
+        </div>
+        <div class="botones-formulario">
+            <input type="submit" th:value="${textoBoton}" class="boton-primario" />
+        </div>
+    </form>
+    <script>
+        document.getElementById('nombreUsu').focus();
+        document.getElementById('nombreUsu').select();
+    </script>
+</div>

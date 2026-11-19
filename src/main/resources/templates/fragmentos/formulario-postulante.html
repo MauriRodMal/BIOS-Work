@@ -1,0 +1,145 @@
+<div xmlns:th="http://www.thymeleaf.org"
+     th:fragment="formulario-postulante(textoBoton)"
+     th:with="deshabilitarClave = ${deshabilitarClave} ?: false,
+              foco = ${foco} ?: 'nombreUsu',
+              contrasenaFalsa = ${contrasenaFalsa} ?: '********'">
+    <form th:action="@{${accion}}" method="post" th:object="${postulante}" enctype="multipart/form-data">
+        <div class="campo">
+            <label for="nombreUsu">Nombre de Usuario</label>
+            <input type="text" th:field="*{nombreUsu}" id="nombreUsu"
+                   th:readonly="${deshabilitarClave}" required />
+            <p th:errors="*{nombreUsu}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="claveUsu">Contraseña</label>
+            <input type="hidden" name="contrasenaFalsa" th:if="${deshabilitarClave}" th:value="${contrasenaFalsa}" />
+            <input type="password" name="claveUsu" id="claveUsu"
+                   th:value="${deshabilitarClave ? contrasenaFalsa : ''}"
+                   th:required="${!deshabilitarClave}"
+                   th:placeholder="${deshabilitarClave ? 'Dejar vacío si no desea cambiar la contraseña' : 'Ingresar la contraseña'}" />
+            <p th:errors="*{claveUsu}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="repclaveUsu">Repetir contraseña</label>
+            <input type="password" name="repclaveUsu" id="repclaveUsu"
+                   th:value="${deshabilitarClave ? contrasenaFalsa : ''}"
+                   th:required="${!deshabilitarClave}"
+                   th:placeholder="${deshabilitarClave ? 'Dejar vacío si no desea cambiar la contraseña' : 'Repetir la contraseña'}" />
+            <p th:errors="*{repclaveUsu}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="cedula">Cédula</label>
+            <input type="text" th:field="*{cedula}" id="cedula" />
+            <p th:errors="*{cedula}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="nombreCompleto">Nombre Completo</label>
+            <input type="text" th:field="*{nombreCompleto}" id="nombreCompleto" />
+            <p th:errors="*{nombreCompleto}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="fechaNacimiento">Fecha de Nacimiento</label>
+            <input type="date" th:field="*{fechaNacimiento}" id="fechaNacimiento" required />
+            <p th:errors="*{fechaNacimiento}" class="error" id="errorFechaNacimiento"></p>
+        </div>
+        <div class="campo">
+            <label for="departamentoResidencia">Departamento</label>
+            <select th:field="*{departamentoResidencia}" id="departamentoResidencia" required>
+                <option value="">-- Seleccionar departamento --</option>
+                <option th:each="dep : ${departamentos}"
+                        th:value="${dep}"
+                        th:text="${dep}">
+                </option>
+            </select>
+            <p th:errors="*{departamentoResidencia}" class="error"></p>
+        </div>
+        <div class="campo">
+            <label for="fotoFile">Foto</label>
+            <input type="file" name="fotoFile" id="fotoFile" accept=".jpg,.jpeg,.png" />
+            <div th:if="${postulante.nombreFoto != null and !postulante.nombreFoto.isEmpty()}"
+                 class="archivo-actual">
+                <strong>Foto actual:</strong>
+                <a th:href="@{/postulante/subidos/{archivo}(archivo=${postulante.nombreFoto})}"
+                   target="_blank">
+                    Ver fotografía actual
+                </a>
+            </div>
+        </div>
+        <div class="campo">
+            <label for="cvFile">CV</label>
+            <input type="file" name="cvFile" id="cvFile" accept=".pdf" th:required="${!deshabilitarClave}" />
+            <div th:if="${postulante.nombreCv != null and !postulante.nombreCv.isEmpty()}"
+                 class="archivo-actual">
+                <strong>Currículum actual:</strong>
+                <a th:href="@{/postulante/subidos/{archivo}(archivo=${postulante.nombreCv})}"
+                   target="_blank">
+                    Ver / descargar currículum
+                </a>
+            </div>
+        </div>
+        <div class="botones-formulario">
+            <input type="submit" th:value="${textoBoton}" class="boton-primario" />
+            <button type="button" id="enlaceEliminar"
+                    class="boton-secundario"
+                    th:if="${deshabilitarClave}">
+                Eliminar mi cuenta…
+            </button>
+        </div>
+    </form>
+    <script th:inline="javascript">
+
+        const esRegistro = /*[[${!deshabilitarClave}]]*/ false;
+
+        if (esRegistro) {
+
+            const formulario = document.querySelector("form");
+            const fechaNacimiento = document.getElementById("fechaNacimiento");
+            const errorFechaNacimiento = document.getElementById("errorFechaNacimiento");
+
+            formulario.addEventListener("submit", function(event) {
+
+                if (!fechaNacimiento.value) {
+                    return;
+                }
+
+                const [anio, mes, dia] = fechaNacimiento.value.split("-").map(Number);
+
+                const hoy = new Date();
+                const anioActual = hoy.getFullYear();
+                const mesActual = hoy.getMonth() + 1;
+                const diaActual = hoy.getDate();
+
+                if (anio > anioActual ||
+                    (anio === anioActual && mes > mesActual) ||
+                    (anio === anioActual && mes === mesActual && dia >= diaActual)) {
+
+                    event.preventDefault();
+                    errorFechaNacimiento.textContent = "La fecha de nacimiento debe ser anterior a la fecha actual.";
+
+                } else {
+
+                    let edad = anioActual - anio;
+
+                    if (mesActual < mes || (mesActual === mes && diaActual < dia)) {
+                        edad--;
+                    }
+
+                    if (edad < 18) {
+                        event.preventDefault();
+                        errorFechaNacimiento.textContent = "Debes tener al menos 18 años para registrarte.";
+                    } else {
+                        errorFechaNacimiento.textContent = "";
+                    }
+                }
+            });
+
+            fechaNacimiento.addEventListener("change", function() {
+                errorFechaNacimiento.textContent = "";
+            });
+        }
+
+        document.getElementById(/*[[${foco}]]*/'nombreUsu').focus();
+        document.getElementById(/*[[${foco}]]*/'nombreUsu').select();
+
+    </script>
+</div>

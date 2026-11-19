@@ -1,0 +1,17 @@
+<!DOCTYPE html> 
+<html lang="es" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security" th:fragment="html(titulo, contenido)">
+    <head>
+        <meta charset="UTF-8">
+        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title th:text="${titulo}">Bios Work</title>
+        <link rel="stylesheet" th:href="@{/css/estilo.css}" />
+    </head>
+    <body>
+        <header th:replace="~{fragmentos/cabezal :: cabezal}"></header>
+        <main class="container">
+            <th:block th:insert="${contenido}"></th:block>
+        </main>
+        <footer th:replace="~{fragmentos/pie :: pie}"></footer>
+    </body>
+</html>

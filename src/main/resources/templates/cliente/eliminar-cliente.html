@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Eliminar Cliente', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="formulario-contenedor">
+        <h2>Eliminar Cliente</h2>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <form th:action="@{/cliente/eliminar}" method="post"
+              onsubmit="return confirm('¿Está seguro que desea eliminar este cliente?');">
+            <input type="hidden" name="nombreUsu" th:value="${cliente.nombreUsu}" />
+            <p>Confirme si desea eliminar el siguiente cliente:</p>
+            <div class="campo">
+                <label for="nombreUsu">Usuario:</label>
+                <input type="text" id="nombreUsu" th:value="${cliente.nombreUsu}" readonly>
+            </div>
+            <div class="campo">
+                <label for="rut">RUT:</label>
+                <input type="text" id="rut" th:value="${cliente.rut}" readonly>
+            </div>
+            <div class="campo">
+                <label for="nombre">Nombre:</label>
+                <input type="text" id="nombre" th:value="${cliente.nombre}" readonly>
+            </div>
+            <div class="campo">
+                <label for="urlWeb">URL Web:</label>
+                <input type="text" id="urlWeb" th:value="${cliente.urlWeb}" readonly>
+            </div>
+            <div class="botones-formulario">
+                <input type="submit" class="boton-primario" value="Eliminar">
+                <a th:href="@{/cliente/listar}" class="boton-secundario">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</th:block>
+</html>

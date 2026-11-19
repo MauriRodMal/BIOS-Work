@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Bios Work - Ofertas', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="main-contenido">
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <aside class="sidebar">
+            <div class="filter-box">
+                <h3>Filtros</h3>
+                <form th:action="@{/postulaciones/listar-ofertas}" method="get">
+                    <div class="campo">
+                        <label for="area">Área:</label>
+                        <select id="area" name="area">
+                            <option value="">Todas</option>
+                            <option th:each="a : ${areas}"
+                                    th:value="${a.codigoArea}"
+                                    th:text="${a.nombre}"
+                                    th:selected="${area != null and area == a.codigoArea}">
+                            </option>
+                        </select>
+                    </div>
+                    <div class="campo">
+                        <label for="busqueda">Titulo de búsqueda:</label>
+                        <input type="text"
+                               id="busqueda"
+                               name="busqueda"
+                               th:value="${busqueda}"
+                               placeholder="Analista..." />
+                    </div>
+                    <div class="campo">
+                        <label for="estadoPostulacion">Estado de postulación:</label>
+                        <select id="estadoPostulacion" name="estadoPostulacion">
+                            <option value="">Todas</option>
+                            <option value="sinPostular"
+                                    th:selected="${estadoPostulacion == 'sinPostular'}">
+                                Sin postular
+                            </option>
+                            <option value="postulado"
+                                    th:selected="${estadoPostulacion == 'postulado'}">
+                                Postulado
+                            </option>
+                        </select>
+                    </div>
+                    <div class="botones-formulario">
+                        <button type="submit" class="button-primary"> Aplicar filtro</button>
+                        <a th:href="@{/postulaciones/listar-ofertas}" class="boton-secundario"> Limpiar filtros</a>
+                    </div>
+                </form>
+            </div>
+        </aside>
+        <div class="job-list">
+            <h2>Ofertas de Trabajo</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Título</th>
+                        <th>Empresa</th>
+                        <th>Área</th>
+                        <th>Fecha de cierre</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="oferta : ${ofertas}">
+                        <td th:text="${oferta.titulo}"></td>
+                        <td th:text="${oferta.cliente.nombre}"></td>
+                        <td th:text="${oferta.area.nombre}"></td>
+                        <td th:text="${#temporals.format(oferta.fechaCierre, 'dd/MM/yyyy')}"></td>
+                        <td>
+                            <a th:href="@{/postulaciones/detalle-postulacion/{codigo}(codigo=${oferta.codigo})}" class="button-primary"> Ver</a>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+            <div th:if="${#lists.isEmpty(ofertas)}" class="mensaje-error">
+                <p>No se encontraron ofertas de trabajo.</p>
+            </div>
+        </div>
+    </div>
+</th:block>
+</html>

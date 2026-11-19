@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Agregar Área', ~{::contenido})}">
+
+<body>
+<th:block th:fragment="contenido">
+    <div class="main-contenido">
+        <h2>Agregar Área</h2>
+        <div th:replace="~{fragmentos/formulario-area :: formulario-area('Guardar')}"></div>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+    </div>
+</th:block>
+</body>
+</html>

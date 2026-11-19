@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Detalle de Oferta de Trabajo', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="main-contenido">
+        <h2>Detalle de la Oferta de Trabajo</h2>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <div class="form-container">
+            <p>
+                <strong>Código:</strong>
+                <span th:text="${ofertatrabajo.codigo}">1</span>
+            </p>
+            <p>
+                <strong>Título:</strong>
+                <span th:text="${ofertatrabajo.titulo}">Ejemplo</span>
+            </p>
+            <p>
+                <strong>Descripción:</strong>
+                <span th:text="${ofertatrabajo.descDetallada}">Descripción de ejemplo</span>
+            </p>
+            <p>
+                <strong>Área:</strong>
+                <span th:text="${ofertatrabajo.area.nombre}">Desarrollo</span>
+            </p>
+            <p>
+                <strong>Cliente:</strong>
+                <span th:text="${ofertatrabajo.cliente.nombreUsu}">cliente01</span>
+            </p>
+            <p>
+                <strong>Puestos vacantes:</strong>
+                <span th:text="${ofertatrabajo.puestoVacante}">2</span>
+            </p>
+            <p>
+                <strong>Fecha de publicación:</strong>
+                <span th:text="${#temporals.format(ofertatrabajo.fechaPublicacion, 'dd/MM/yyyy')}">01/10/2025</span>
+            </p>
+            <p>
+                <strong>Fecha de cierre:</strong>
+                <span th:text="${#temporals.format(ofertatrabajo.fechaCierre, 'dd/MM/yyyy')}">30/10/2025</span>
+            </p>
+            <p>
+                <strong>Activo:</strong>
+                <span th:text="${ofertatrabajo.activo ? 'Sí' : 'No'}">Sí</span>
+            </p>
+        </div>
+        <div class="detail-actions">
+            <a th:href="@{/ofertatrabajo/listar}" class="boton-secundario">Volver al listado</a>
+            <a th:href="@{/ofertatrabajo/modificar(id=${ofertatrabajo.codigo})}" class="button-primary">Modificar</a>
+            <a th:href="@{/ofertatrabajo/confirmaEliminar/{id}(id=${ofertatrabajo.codigo})}" class="boton-secundario">Eliminar</a>
+        </div>
+    </div>
+</th:block>
+</html>

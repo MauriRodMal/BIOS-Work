@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Eliminar Consultor', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="formulario-contenedor">
+        <h2>Eliminar Consultor</h2>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <p>Confirme si desea eliminar el siguiente consultor:</p>
+        <form th:action="@{/consultor/eliminar}" method="post"
+              onsubmit="return confirm('¿Está seguro de que desea eliminar este consultor?');">
+            <input type="hidden" th:value="${consultor.nombreUsu}" name="nombreUsu" />
+            <div class="campo">
+                <label for="nombreUsu">Nombre de usuario:</label>
+                <input type="text" th:value="${consultor.nombreUsu}" id="nombreUsu" readonly />
+            </div>
+            <div class="botones-formulario">
+                <input type="submit" value="Eliminar" class="boton-primario" />
+                <a th:href="@{/consultor/listar}" class="boton-secundario">Cancelar</a>
+            </div>
+        </form>
+    </div>
+</th:block>
+</html>

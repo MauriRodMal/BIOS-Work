@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Listado de Áreas', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="main-contenido">
+        <h2>Listado de Áreas</h2>
+        <div class="busqueda-id">
+            <form th:action="@{/area/buscar}" method="get" style="display: flex; align-items: flex-end; gap: 10px; flex-wrap: wrap;">
+                <div style="flex: 1; min-width: 220px;">
+                    <label for="codigoArea">Buscar por código:</label>
+                    <input type="number" id="codigoArea" name="codigoArea"
+                           placeholder="Ingrese el código del área"
+                           th:value="${codigoArea}" />
+                </div>
+                <button type="submit" class="boton-primario">Buscar</button>
+                <a th:href="@{/area/listar}" class="boton-secundario">Limpiar</a>
+                <a th:href="@{/area/agregar}" class="boton-primario">Agregar nueva área</a>
+            </form>
+        </div>
+        <div th:replace="~{fragmentos/mensajes :: mensajes}"></div>
+        <table>
+            <thead>
+                <tr>
+                    <th>Código</th>
+                    <th>Nombre</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:each="a : ${areas}">
+                    <td th:text="${a.codigoArea}"></td>
+                    <td th:text="${a.nombre}"></td>
+                    <td>
+                        <a th:href="@{'/area/modificar/' + ${a.codigoArea}}" class="boton-primario">Editar</a>
+                        <a th:href="@{'/area/eliminar/' + ${a.codigoArea}}" class="boton-primario">Eliminar</a>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+        <p th:if="${#lists.isEmpty(areas) and !busquedaRealizada}" class="mensaje-error">No hay áreas registradas.</p>
+    </div>
+</th:block>
+</html>

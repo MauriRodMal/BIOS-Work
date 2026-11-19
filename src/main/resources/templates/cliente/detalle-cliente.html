@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{fragmentos/maestra :: html('Detalle de Cliente', ~{::contenido})}">
+
+<th:block th:fragment="contenido">
+    <div class="main-contenido">
+        <h2>Detalle del Cliente</h2>
+        <div class="form-container">
+            <p><strong>Nombre de usuario:</strong> <span th:text="${cliente.nombreUsu}">Ej: PedroPasc</span></p>
+            <p><strong>RUT:</strong> <span th:text="${cliente.rut}">123456789012</span></p>
+            <p><strong>Nombre:</strong> <span th:text="${cliente.nombre}">Ejemplo S.A.</span></p>
+            <p th:if="${cliente.urlWeb}">
+                <strong>URL Web:</strong>
+                <a th:href="${cliente.urlWeb}" th:text="${cliente.urlWeb}"
+                   target="_blank" rel="noopener noreferrer"></a>
+            </p>
+        </div>
+        <div class="detail-actions">
+            <a th:href="@{/cliente/listar}" class="boton-secundario">Volver al listado</a>
+        </div>
+    </div>
+</th:block>
+</html>
