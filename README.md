@@ -1,4 +1,4 @@
-![BIOS Work](images/portada.PNG)
+&#x20;\<p align="center">   \<img src="images/portada.PNG" alt="BIOS Work" width="80%"> \</p>
 
 # BIOS Work
 
@@ -84,25 +84,25 @@ Las principales capas del sistema son:
 
 Representa la estructura del software, incluyendo las clases, sus atributos, operaciones y relaciones. Se organiza de acuerdo con las diferentes capas de la arquitectura del sistema.
 
-![Diagrama de clases de BIOS Work](images/Diagrama_Clases.jpg)
+
 
 ### Modelo Entidad-Relación y RNE
 
 Representación de la estructura de datos del sistema y la documentación asociada a su modelado.
 
-![MER y RNE de BIOS Work](images/MER%20Y%20RNE.jpg)
+
 
 ### Modelo conceptual con restricciones
 
 Representa las principales entidades del sistema, sus atributos, relaciones y restricciones, estableciendo las reglas necesarias para mantener la consistencia de la información.
 
-![Modelo conceptual con restricciones de BIOS Work](images/Modelo%20Conceptual%20con%20Restricciones.jpg)
+
 
 ### Pasaje de tablas
 
 Representación del pasaje del modelo conceptual a las estructuras de tablas del modelo relacional.
 
-![Pasaje de tablas de BIOS Work](images/Pasaje-Tablas.PNG)
+
 
 ## Autor
 
@@ -114,6 +114,3 @@ Repositorio: [BIOS Work](https://github.com/MauriRodMal/BIOS-Work)
 
 ---
 
-<p align="center">
-  <img src="images/portada.PNG" alt="BIOS Work - Sistema de gestión de intermediación laboral" width="100%">
-</p>
