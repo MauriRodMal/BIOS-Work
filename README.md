@@ -1,4 +1,6 @@
-&#x20;\<p align="center">   \<img src="images/portada.PNG" alt="BIOS Work" width="80%"> \</p>
+ <p align="center">
+  <img src="images/portada.PNG" alt="BIOS Work" width="80%">
+</p>
 
 # BIOS Work
 
@@ -67,25 +69,25 @@ El proyecto permite gestionar los procesos relacionados con clientes, consultore
 
 Representa la estructura del software, incluyendo las clases, sus atributos, operaciones y relaciones. Se muestran los controladores, interfaces, servicios, repositorios y entidades que componen la aplicación.
 
-
+![Diagrama de clases de BIOS Work](images/Diagrama_Clases.jpg)
 
 ### Modelo Entidad-Relación y RNE
 
 Representa el modelo de datos del sistema y las reglas y restricciones definidas para organizar y mantener la consistencia de la información.
 
-
+![Modelo Entidad-Relación y RNE de BIOS Work](images/MER%20Y%20RNE.jpg)
 
 ### Modelo conceptual con restricciones
 
 Representa las entidades principales del sistema, sus atributos, relaciones y restricciones, estableciendo la estructura conceptual de la solución.
 
-
+![Modelo conceptual con restricciones de BIOS Work](images/Modelo%20Conceptual%20con%20Restricciones.jpg)
 
 ### Pasaje de tablas
 
 Representa la transformación del modelo conceptual en el modelo relacional, identificando las tablas, sus atributos y las relaciones correspondientes.
 
-
+![Pasaje de tablas de BIOS Work](images/Pasaje-Tablas.PNG)
 
 ## Autor
 
@@ -96,4 +98,3 @@ GitHub: [@MauriRodMal](https://github.com/MauriRodMal)
 Repositorio: [BIOS Work](https://github.com/MauriRodMal/BIOS-Work)
 
 ---
-
